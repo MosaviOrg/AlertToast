@@ -316,7 +316,7 @@ public struct AlertToast: View{
                         if let subTitle = subTitle {
                             Text(LocalizedStringKey(subTitle))
                                 .font(style?.subTitleFont ?? Font.footnote)
-                                .opacity(0.7)
+//                                .opacity(0.7)
                                 .multilineTextAlignment(.center)
                                 .textColor(style?.subtitleColor ?? nil)
                         }
@@ -354,6 +354,7 @@ public struct AlertToast: View{
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .scaledToFit()
+                    .frame(maxWidth: 50, maxHeight: 50, alignment: .center)
                     .foregroundColor(color)
                     .padding(.bottom)
                 Spacer()
@@ -363,6 +364,7 @@ public struct AlertToast: View{
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .scaledToFit()
+                    .frame(maxWidth: 50, maxHeight: 50, alignment: .center)
                     .foregroundColor(color)
                     .padding(.bottom)
                 Spacer()
@@ -382,7 +384,7 @@ public struct AlertToast: View{
                 if let subTitle = subTitle {
                     Text(LocalizedStringKey(subTitle))
                         .font(style?.subTitleFont ?? Font.footnote)
-                        .opacity(0.7)
+//                        .opacity(0.7)
                         .multilineTextAlignment(.center)
                         .textColor(style?.subtitleColor ?? nil)
                 }
@@ -610,8 +612,8 @@ fileprivate struct WithFrameModifier: ViewModifier{
     var withFrame: Bool
     
     var maxWidth: CGFloat = 175
-    var maxHeight: CGFloat = 175
-    
+    var maxHeight: CGFloat = 256
+
     @ViewBuilder
     func body(content: Content) -> some View {
         if withFrame{
